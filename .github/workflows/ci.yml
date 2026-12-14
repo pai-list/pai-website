@@ -23,5 +23,5 @@ jobs:
         with:
           node-version: "22"
       - run: pnpm install --no-frozen-lockfile --ignore-scripts
-      - run: pnpm test || true
+      - run: pnpm test
       - run: pnpm run build
