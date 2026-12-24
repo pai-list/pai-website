@@ -48,3 +48,7 @@ worker/
 # Vercel
 .vercel/
 .turbo/
+
+# Generated Next.js & TypeScript build cache
+next-env.d.ts
+*.tsbuildinfo
