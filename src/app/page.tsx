@@ -13,18 +13,18 @@ import {
 } from '@/components/ui'
 
 const endpoints = [
-  { id: 'vai', name: 'PAI-VAI', arabic: 'واي', desc: 'Birth & death of agents. Passports, wallets, KYC.', trust: 92, color: '#ec4899' },
-  { id: 'try', name: 'PAI-TRY', arabic: 'جرب', desc: 'Agent school. Create, train, and talk to your own agent.', trust: 88, color: '#39FF14' },
-  { id: 'buy', name: 'PAI-BUY', arabic: 'باي', desc: 'Marketplace. Monetize skills, stake, earn rewards.', trust: 85, color: '#f59e0b' },
-  { id: 'fly', name: 'PAI-FLY', arabic: 'فلاي', desc: 'Agentic travel & booking. Flights, hotels, experiences.', trust: 76, color: '#0ea5e9' },
-  { id: 'new', name: 'PAI-NEW', arabic: 'نيو', desc: 'Truth-scored news. Cross-reference, compare, decide.', trust: 71, color: '#ef4444' },
-  { id: 'blg', name: 'PAI-BLG', arabic: 'بلوق', desc: 'Community blog. Stories, tutorials, updates.', trust: 79, color: '#fbbf24' },
-  { id: 'hai', name: 'PAI-HAI', arabic: 'حي', desc: 'Trust layer. Agent ratings, comparisons, honest reviews.', trust: 90, color: '#a855f7' },
-  { id: 'bye', name: 'PAI-BYE', arabic: 'البيت', desc: 'Entry point to the PAI universe. Every agent starts here.', trust: 95, color: '#9ca3af' },
-  { id: 'style', name: 'PAI-STYLE', arabic: 'ستايل', desc: 'How every .PAI endpoint looks and feels.', trust: 83, color: '#06b6d4' },
-  { id: 'induct', name: 'ALPHA-ZERO', arabic: 'استقراء', desc: 'Self-play architecture. Generate, evaluate, evolve.', trust: 97, color: '#ec4899' },
-  { id: 'why', name: 'PAI-WHY', arabic: 'واي', desc: 'Why PAI exists. The story. The vision.', trust: 87, color: '#8b5cf6' },
-  { id: 'ppp', name: 'PAI-PPP', arabic: 'بروتوكول', desc: 'Protocol Network. Maps users, services, and agents together.', trust: 91, color: '#f7a41d' },
+  { id: 'vai', href: 'https://axiomid.app/claim', external: true, name: 'PAI-VAI', arabic: 'واي', desc: 'Birth & death of agents. Passports, wallets, KYC.', trust: 92, color: '#ec4899' },
+  { id: 'try', href: 'https://axiomid.app/pai/try', external: true, name: 'PAI-TRY', arabic: 'جرب', desc: 'Agent school. Create, train, and talk to your own agent.', trust: 88, color: '#39FF14' },
+  { id: 'buy', href: 'https://skills.axiomid.app', external: true, name: 'PAI-BUY', arabic: 'باي', desc: 'Marketplace. Monetize skills, stake, earn rewards.', trust: 85, color: '#f59e0b' },
+  { id: 'fly', href: 'https://travel.axiomid.app', external: true, name: 'PAI-FLY', arabic: 'فلاي', desc: 'Agentic travel & booking. Flights, hotels, experiences.', trust: 76, color: '#0ea5e9' },
+  { id: 'new', href: 'https://axiomid.app/pai/new', external: true, name: 'PAI-NEW', arabic: 'نيو', desc: 'Truth-scored news. Cross-reference, compare, decide.', trust: 71, color: '#ef4444' },
+  { id: 'blg', href: 'https://axiomid.app/pai/blg', external: true, name: 'PAI-BLG', arabic: 'بلوق', desc: 'Community blog. Stories, tutorials, updates.', trust: 79, color: '#fbbf24' },
+  { id: 'hai', href: 'https://axiomid.app/leaderboard', external: true, name: 'PAI-HAI', arabic: 'حي', desc: 'Trust layer. Agent ratings, comparisons, honest reviews.', trust: 90, color: '#a855f7' },
+  { id: 'bye', href: 'https://axiomid.app', external: true, name: 'PAI-BYE', arabic: 'البيت', desc: 'Entry point to the PAI universe. Every agent starts here.', trust: 95, color: '#9ca3af' },
+  { id: 'style', href: 'https://docs.axiomid.app', external: true, name: 'PAI-STYLE', arabic: 'ستايل', desc: 'How every .PAI endpoint looks and feels.', trust: 83, color: '#06b6d4' },
+  { id: 'induct', href: 'https://axiomid.app/pai/induct', external: true, name: 'ALPHA-ZERO', arabic: 'استقراء', desc: 'Self-play architecture. Generate, evaluate, evolve.', trust: 97, color: '#ec4899' },
+  { id: 'why', href: 'https://axiomid.app/about', external: true, name: 'PAI-WHY', arabic: 'واي', desc: 'Why PAI exists. The story. The vision.', trust: 87, color: '#8b5cf6' },
+  { id: 'ppp', href: '/ppp', external: false, name: 'PAI-PPP', arabic: 'بروتوكول', desc: 'Protocol Network. Maps users, services, and agents together.', trust: 91, color: '#f7a41d' },
 ]
 
 const taglines = [
@@ -66,12 +66,28 @@ export default function Home() {
             </p>
             <p className="text-lg text-white/40 mb-10 font-arabic">البيت</p>
             <div className="flex gap-4 justify-center flex-wrap">
-              <MagneticButton className="px-8 py-3.5 rounded-xl font-semibold text-base bg-gradient-to-r from-cyan-500 to-emerald-500 text-slate-950 hover:from-cyan-400 hover:to-emerald-400 transition-all duration-200 shadow-lg shadow-cyan-500/25">
-                Explore Endpoints
-              </MagneticButton>
-              <MagneticButton className="px-8 py-3.5 rounded-xl font-semibold text-base bg-slate-800/50 border border-slate-700 text-white hover:bg-slate-700/50 hover:border-slate-600 transition-all duration-200 backdrop-blur-sm">
-                Build Your Agent
-              </MagneticButton>
+              <a
+                href="#endpoints"
+                onClick={(e) => {
+                  e.preventDefault();
+                  document.getElementById('endpoints')?.scrollIntoView({ behavior: 'smooth' });
+                }}
+                className="inline-flex items-center justify-center rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+              >
+                <MagneticButton className="px-8 py-3.5 rounded-xl font-semibold text-base bg-gradient-to-r from-cyan-500 to-emerald-500 text-slate-950 hover:from-cyan-400 hover:to-emerald-400 transition-all duration-200 shadow-lg shadow-cyan-500/25">
+                  Explore Endpoints
+                </MagneticButton>
+              </a>
+              <a
+                href="https://axiomid.app/claim"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+              >
+                <MagneticButton className="px-8 py-3.5 rounded-xl font-semibold text-base bg-slate-800/50 border border-slate-700 text-white hover:bg-slate-700/50 hover:border-slate-600 transition-all duration-200 backdrop-blur-sm">
+                  Build Your Agent
+                </MagneticButton>
+              </a>
             </div>
           </Reveal>
         </div>
@@ -120,38 +136,58 @@ export default function Home() {
           </Reveal>
 
           <div className="grid-pai">
-            {endpoints.map((ep, i) => (
-              <Reveal key={ep.id} direction="up" delay={150 + i * 30}>
-                <Link href={`/${ep.id}`} className="block">
-                  <div className="glass-card p-6 hover:border-emerald-500/50 hover:bg-slate-800/50 transition-all duration-300 h-full">
-                    <div className="flex items-center justify-between mb-3">
-                      <span className="text-xs text-white/40 font-mono">{ep.arabic}</span>
-                      <span
-                        className="text-[10px] font-mono px-2 py-0.5 rounded-full border tabular-nums"
-                        style={{
-                          borderColor: `${ep.color}44`,
-                          color: ep.color,
-                          backgroundColor: `${ep.color}11`,
-                        }}
-                      >
-                        {ep.trust}
-                      </span>
-                    </div>
-                    <h3 className="text-lg font-semibold mb-1 tracking-tight">{ep.name}</h3>
-                    <p className="text-sm text-white/40 mb-4 leading-relaxed">{ep.desc}</p>
-                    <div className="flex items-center gap-2">
-                      <div className="flex-1 h-1.5 bg-slate-800 rounded-full overflow-hidden">
-                        <div 
-                          className="h-full bg-gradient-to-r from-emerald-500 to-cyan-500 rounded-full transition-all duration-1000"
-                          style={{ width: `${ep.trust}%` }}
-                        />
-                      </div>
-                      <span className="text-xs font-mono text-emerald-400 tabular-nums w-10 text-right">{ep.trust}%</span>
-                    </div>
+            {endpoints.map((ep, i) => {
+              const cardContent = (
+                <div className="glass-card p-6 hover:border-emerald-500/50 hover:bg-slate-800/50 transition-all duration-300 h-full">
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="text-xs text-white/40 font-mono">{ep.arabic}</span>
+                    <span
+                      className="text-[10px] font-mono px-2 py-0.5 rounded-full border tabular-nums"
+                      style={{
+                        borderColor: `${ep.color}44`,
+                        color: ep.color,
+                        backgroundColor: `${ep.color}11`,
+                      }}
+                    >
+                      {ep.trust}
+                    </span>
                   </div>
-                </Link>
-              </Reveal>
-            ))}
+                  <h3 className="text-lg font-semibold mb-1 tracking-tight">{ep.name}</h3>
+                  <p className="text-sm text-white/40 mb-4 leading-relaxed">{ep.desc}</p>
+                  <div className="flex items-center gap-2">
+                    <div className="flex-1 h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                      <div 
+                        className="h-full bg-gradient-to-r from-emerald-500 to-cyan-500 rounded-full transition-all duration-1000"
+                        style={{ width: `${ep.trust}%` }}
+                      />
+                    </div>
+                    <span className="text-xs font-mono text-emerald-400 tabular-nums w-10 text-end">{ep.trust}%</span>
+                  </div>
+                </div>
+              );
+
+              return (
+                <Reveal key={ep.id} direction="up" delay={150 + i * 30}>
+                  {ep.external ? (
+                    <a
+                      href={ep.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="block rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+                    >
+                      {cardContent}
+                    </a>
+                  ) : (
+                    <Link
+                      href={ep.href}
+                      className="block rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+                    >
+                      {cardContent}
+                    </Link>
+                  )}
+                </Reveal>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -265,10 +301,10 @@ await agent.verify(result, {
           <p className="text-sm text-white/40 mb-4 italic">
             &ldquo;Built for All. For None. To Prove to All.&rdquo;
           </p>
-          <div className="flex gap-6 justify-center text-xs text-white/30 mb-6">
-            <Link href="/bye" className="hover:text-white/60 transition-colors">Portal</Link>
-            <Link href="https://github.com/pai-list" className="hover:text-white/60 transition-colors" target="_blank" rel="noopener noreferrer">GitHub</Link>
-            <Link href="/why" className="hover:text-white/60 transition-colors">Philosophy</Link>
+          <div className="flex gap-6 justify-center text-xs text-white/50 mb-6">
+            <a href="https://axiomid.app" target="_blank" rel="noopener noreferrer" className="hover:text-white/80 transition-colors">Portal</a>
+            <a href="https://github.com/pai-list" className="hover:text-white/80 transition-colors" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://axiomid.app/about" target="_blank" rel="noopener noreferrer" className="hover:text-white/80 transition-colors">Philosophy</a>
           </div>
           <p className="text-xs text-white/20">PAI — البيت · The Agentic Layer for Pi Network</p>
         </div>
